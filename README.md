@@ -11,13 +11,21 @@ Resten av portalen (menyen og «Alle kameraer») er et skall rundt modulen, lage
 
 ## Slik åpner du demoen
 
-Demoen er rene filer uten byggesteg, men den må åpnes fra en nettjener. Åpnet rett fra filsystemet får ikke 3D-kartet lastet banen.
+Demoen er rene filer uten byggesteg. To ting må til før den virker:
+
+**1. Hent 3D-banen fra SafeGolf-appen.** Banekartet tilhører appen (privat repo) og ligger derfor ikke i denne repoen. Med `app-safegolf` sjekket ut på `main`:
+
+```bash
+node verktoy/hent-banekart.cjs /sti/til/app-safegolf
+```
+
+**2. Åpne demoen fra en nettjener.** Åpnet rett fra filsystemet får ikke 3D-kartet lastet banen.
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Åpne deretter <http://localhost:8000/>. GitHub Pages eller en annen statisk nettjener fungerer like godt.
+Åpne deretter <http://localhost:8000/>. En annen statisk nettjener fungerer like godt, så lenge banekartet fra steg 1 ligger i `banekart/`.
 
 ## Hva er ekte, og hva er demodata?
 
@@ -37,14 +45,10 @@ At en gruppe øker tempoet etter en beskjed, er en antakelse i simuleringen (10 
 | `index.html`, `css/portal.css`, `js/portal.js` | Portalskallet: meny, sider, «Alle kameraer» |
 | `js/paceofplay.js` | Pace of play-siden: kart, forslag, beskjeder, køprognose |
 | `js/simulering.js` | Spilledagen: startliste, tempo per gruppe, kø, prognose |
-| `banekart/` | Appens 3D-banekart, kopiert hit, pluss `pace.js` som tegner prikkene |
+| `banekart/` | `pace.js` som tegner prikkene, og three.js. Appens 3D-banekart havner her når du har kjørt steg 1 |
 | `verktoy/hent-banekart.cjs` | Henter banekartet fra appen på nytt |
 
-## Oppdatere 3D-banen fra appen
-
-```bash
-node verktoy/hent-banekart.cjs /sti/til/app-safegolf
-```
+## Hva gjør `hent-banekart.cjs`?
 
 Skriptet kopierer banekartet fra appen og gjør to små tillegg i `banekart/index.html`: én linje som gir `pace.js` tilgang til kartet, og en `<script>`-tagg som laster `pace.js`. Appens egen kode endres ellers ikke.
 

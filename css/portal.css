@@ -332,3 +332,7 @@ table.liste code { font: 600 13.5px ui-monospace, SFMono-Regular, Menlo, monospa
   .klokke { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Når 3D-banen ikke er hentet inn fra appen */
+.kartflate .laster span { max-width: 460px; padding: 24px; text-align: center; line-height: 1.55; font: 400 15px var(--skrift); }
+.kartflate .laster code { display: block; margin: 10px 0; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--linje, #dfe4d8); font: 500 13px ui-monospace, Menlo, monospace; pointer-events: auto; user-select: all; }

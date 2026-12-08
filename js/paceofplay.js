@@ -455,7 +455,10 @@
       raf = requestAnimationFrame(tikk);
     }).catch((feil) => {
       console.error(feil);
-      el.querySelector('#undertittel').textContent = 'Kunne ikke laste banen. Demoen må åpnes fra en nettjener, ikke rett fra filsystemet.';
+      el.querySelector('#undertittel').textContent = 'Kunne ikke laste banen.';
+      const l = el.querySelector('.laster');
+      if (l) l.innerHTML = '<span>3D-banen er ikke hentet inn ennå. Kjør <code>node verktoy/hent-banekart.cjs /sti/til/app-safegolf</code> og åpne demoen fra en nettjener. Se README.</span>';
+      const k = el.querySelector('#kart'); if (k) k.remove();
     });
   }
 

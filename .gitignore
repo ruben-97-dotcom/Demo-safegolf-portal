@@ -1,0 +1,5 @@
+# 3D-banekartet tilhører SafeGolf-appen (privat repo) og skal ikke ligge her.
+# Hent det inn lokalt med: node verktoy/hent-banekart.cjs /sti/til/app-safegolf
+/banekart/index.html
+/banekart/nordvegen-*
+/skjermbilde.*
