@@ -1,0 +1,334 @@
+/* SafeGolf-portalen – demo. Farger og former følger portalen slik den ser ut i dag. */
+@font-face {
+  font-family: Sora;
+  src: url(../banekart/sora-latin.woff2) format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url(../fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f2f4ee;
+  --meny: #eceee6;
+  --kort: #ffffff;
+  --kant: #dfe3d9;
+  --kant-svak: #e9ece4;
+  --blekk: #143f2d;
+  --tekst: #24332b;
+  --dempet: #5a6860;
+  --svak: #8b958e;
+  --gronn: #16432f;
+  --gronn-tekst: #f2f4ee;
+  --signal: #2fbf71;
+  --gul: #e9b21e;
+  --rod: #c8402f;
+  /* Pace of play: «i rute» har appens spillerblå, de to andre er varsler. */
+  --rute: #2f7de1;
+  --bak: #f0b429;
+  --ko: #e0483a;
+  --bak-flate: #fbf0d3;
+  --bak-tekst: #6b4a05;
+  --ko-flate: #fbe3df;
+  --ko-tekst: #8a1f14;
+  --rute-flate: #e1edfb;
+  --rute-tekst: #174a8c;
+  /* Køprognosen: én fargetone, lys til mørk. */
+  --v0: #ece6f0;
+  --v1: #e2d6e9;
+  --v2: #c9b0d6;
+  --v3: #a985bd;
+  --v4: #835a9a;
+  --v5: #56336b;
+  --overskrift: Sora, ui-sans-serif, system-ui, sans-serif;
+  --skrift: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 18px;
+  --skygge: 0 1px 2px rgba(20, 63, 45, .05), 0 8px 24px rgba(20, 63, 45, .05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tekst);
+  font: 16px/1.45 var(--skrift);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gronn); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--overskrift); color: var(--blekk); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100%; }
+
+/* ---------- Sidemenyen ---------- */
+.meny {
+  background: var(--meny);
+  border-right: 1px solid var(--kant);
+  padding: 18px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.meny .logo { display: flex; align-items: center; justify-content: space-between; padding: 2px 8px 12px; }
+.meny .logo img { height: 25px; display: block; }
+.meny .logo span { color: var(--svak); font-size: 15px; }
+.klubbkort {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--kort); border: 1px solid var(--kant); border-radius: 14px;
+  padding: 10px 12px; box-shadow: var(--skygge); margin-bottom: 14px;
+}
+.klubbkort i, .bruker i {
+  flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--gronn); color: #fff;
+  display: grid; place-items: center; font: 700 15px var(--overskrift); font-style: normal;
+}
+.klubbkort b { display: block; font: 600 15px var(--overskrift); color: var(--blekk); }
+.klubbkort small, .bruker small { display: block; color: var(--dempet); font-size: 12.5px; }
+.meny h2 {
+  font: 600 11.5px var(--skrift); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--svak); padding: 14px 12px 6px;
+}
+.meny a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px; border-radius: 11px;
+  color: var(--dempet); text-decoration: none; font: 500 15.5px var(--overskrift);
+}
+.meny a svg { flex: none; width: 19px; height: 19px; }
+.meny a:hover { background: rgba(20, 63, 45, .06); color: var(--blekk); }
+.meny a[aria-current="page"] { background: var(--gronn); color: var(--gronn-tekst); font-weight: 600; }
+.meny a .merke {
+  margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: var(--gul); color: #3a2c00; font: 700 12px/22px var(--skrift); text-align: center;
+}
+.meny a .ny {
+  margin-left: auto; padding: 0 8px; height: 20px; border-radius: 999px;
+  background: var(--signal); color: #06301c; font: 700 11px/20px var(--skrift); letter-spacing: .04em; text-transform: uppercase;
+}
+.meny .bruker { margin-top: auto; display: flex; align-items: center; gap: 11px; padding: 14px 8px 2px; }
+.bruker i { border-radius: 50%; }
+.bruker b { display: block; font: 600 14px var(--overskrift); color: var(--blekk); }
+
+/* ---------- Innholdet ---------- */
+.hoved { padding: 34px 44px 56px; min-width: 0; outline: none; }
+.side { max-width: 1480px; margin: 0 auto; }
+.sidetopp { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+.overlinje {
+  display: flex; align-items: center; gap: 8px;
+  font: 600 12.5px var(--skrift); letter-spacing: .16em; text-transform: uppercase; color: var(--dempet);
+}
+.overlinje::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px rgba(47, 191, 113, .22); }
+.sidetopp h1 { font-size: clamp(34px, 3.4vw, 46px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; margin: 4px 0 8px; }
+.sidetopp p { color: var(--dempet); font-size: 17px; }
+
+.kort { background: var(--kort); border: 1px solid var(--kant); border-radius: var(--radius); box-shadow: var(--skygge); }
+.prikk { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--svak); flex: none; }
+.prikk.drift { background: var(--signal); } .prikk.tilsyn { background: var(--gul); } .prikk.kontakt { background: var(--rod); }
+.prikk.av { background: #8a8f8b; } .prikk.tom { background: #d6dad3; }
+.prikk.rute { background: var(--rute); } .prikk.bak { background: var(--bak); } .prikk.ko { background: var(--ko); }
+.prikk.ansatt { background: #0e3b2c; box-shadow: inset 0 0 0 2.5px #0e3b2c, inset 0 0 0 9px #d9f23a; }
+
+.tall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tall .kort { padding: 16px 20px 15px; }
+.tall b { display: block; font: 700 34px/1.1 var(--overskrift); color: var(--blekk); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tall b small { font-size: 17px; font-weight: 600; margin-left: 3px; letter-spacing: 0; }
+.tall span { display: flex; align-items: center; gap: 8px; color: var(--dempet); font-size: 15px; margin-top: 6px; }
+
+.knapp {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--gronn); color: var(--gronn-tekst); font: 600 14.5px var(--overskrift); white-space: nowrap;
+}
+.knapp:hover { background: #0e3323; }
+.knapp.lys { background: var(--kort); color: var(--blekk); border-color: var(--kant); }
+.knapp.lys:hover { background: var(--bg); }
+.knapp.liten { min-height: 32px; padding: 0 13px; font-size: 13.5px; }
+.knapp[disabled] { opacity: .5; cursor: default; }
+
+.pille { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font: 600 13.5px var(--overskrift); white-space: nowrap; }
+.pille.rute { background: var(--rute-flate); color: var(--rute-tekst); }
+.pille.bak { background: var(--bak-flate); color: var(--bak-tekst); }
+.pille.ko { background: var(--ko-flate); color: var(--ko-tekst); }
+.pille.drift { background: #dff5e8; color: #0d5a36; }
+.pille.kontakt { background: var(--ko-flate); color: var(--ko-tekst); }
+.pille.demo { background: #e6e9df; color: var(--dempet); font-family: var(--skrift); }
+
+/* ---------- Alle kameraer ---------- */
+.bryter { display: inline-flex; padding: 5px; border-radius: 16px; background: #e6e9df; }
+.bryter button { border: 0; background: none; border-radius: 12px; padding: 8px 28px; font: 600 15px var(--overskrift); color: var(--dempet); }
+.bryter button[aria-pressed="true"] { background: var(--kort); color: var(--blekk); box-shadow: var(--skygge); }
+.filter { display: grid; grid-template-columns: minmax(0, 1fr) 230px 230px; gap: 12px; margin-bottom: 16px; }
+.filter input, .filter select {
+  height: 50px; border-radius: 13px; border: 1.5px solid #cfd5c9; background: var(--kort); padding: 0 16px; font-size: 17px; width: 100%;
+}
+table.liste { width: 100%; border-collapse: collapse; }
+table.liste th {
+  text-align: left; padding: 18px 16px 14px; font: 600 12.5px var(--skrift); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet);
+  border-bottom: 1px solid var(--kant-svak);
+}
+table.liste td { padding: 16px; border-bottom: 1px solid var(--kant-svak); vertical-align: middle; }
+table.liste tr:last-child td { border-bottom: 0; }
+table.liste td b { display: block; color: var(--blekk); }
+table.liste td small { color: var(--dempet); font-size: 14.5px; }
+table.liste .dempet { color: var(--dempet); font-size: 14.5px; }
+table.liste code { font: 600 13.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--blekk); }
+.tomside { padding: 44px; text-align: center; color: var(--dempet); }
+.tomside h2 { font-size: 20px; margin-bottom: 6px; }
+
+/* ---------- Pace of play ---------- */
+.klokke { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.klokke time { font: 700 30px/1 var(--overskrift); color: var(--blekk); letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+.fart { display: inline-flex; padding: 4px; border-radius: 13px; background: #e6e9df; }
+.fart button { border: 0; background: none; border-radius: 9px; min-width: 44px; height: 32px; padding: 0 10px; font: 600 13.5px var(--overskrift); color: var(--dempet); }
+.fart button[aria-pressed="true"] { background: var(--kort); color: var(--blekk); box-shadow: var(--skygge); }
+
+.pace { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; align-items: start; }
+.kartkort { overflow: hidden; display: flex; flex-direction: column; }
+.korttopp { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; min-height: 62px; }
+.korttopp h2 { font-size: 18px; font-weight: 600; }
+.korttopp p { color: var(--dempet); font-size: 14.5px; }
+.korttopp .hoyre { display: flex; align-items: center; gap: 8px; }
+.kartflate { position: relative; height: clamp(440px, 66vh, 720px); background: linear-gradient(#c3d8e8, #f3f6f8 62%, #e6ecf1); border-block: 1px solid var(--kant-svak); }
+.kartflate iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.kartflate .laster { position: absolute; inset: 0; display: grid; place-items: center; color: #08121c; font: 500 15px var(--overskrift); pointer-events: none; }
+.kartfot { padding: 12px 18px 14px; display: grid; gap: 10px; }
+.forklaring { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--dempet); font-size: 14px; }
+.forklaring span { display: inline-flex; align-items: center; gap: 7px; }
+.forklaring .prikk { width: 12px; height: 12px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(20, 63, 45, .18); }
+.forklaring .prikk.ansatt { box-shadow: inset 0 0 0 2.5px #0e3b2c, inset 0 0 0 9px #d9f23a, 0 0 0 2px #fff, 0 0 0 3px rgba(20, 63, 45, .18); }
+.tidslinje { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; color: var(--dempet); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tidslinje input { width: 100%; accent-color: var(--gronn); margin: 0; }
+
+.sidefelt { display: grid; gap: 16px; }
+.felt { padding: 16px 18px 18px; }
+.felt > h2 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.felt > h2 .antall { font: 700 12px/20px var(--skrift); min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--ko); color: #fff; text-align: center; }
+.felt > p.under { color: var(--dempet); font-size: 14.5px; margin: 2px 0 12px; }
+
+.forslag { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.forslag li { border: 1px solid var(--kant); border-radius: 14px; padding: 13px 14px; display: grid; gap: 7px; background: #fcfdfb; }
+.forslag li.ko { border-left: 4px solid var(--ko); }
+.forslag li.vert { border-left: 4px solid var(--gronn); }
+.forslag li.info { border-left: 4px solid var(--bak); }
+.forslag .type { font: 600 11.5px var(--skrift); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet); }
+.forslag h3 { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.forslag .hvorfor { color: var(--dempet); font-size: 14.5px; }
+.forslag blockquote { margin: 2px 0 0; padding: 9px 11px; border-radius: 10px; background: var(--bg); font-size: 14.5px; color: var(--tekst); }
+.forslag blockquote small { display: block; color: var(--dempet); font-size: 12.5px; margin-bottom: 2px; }
+.forslag .valg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; }
+.ingen { color: var(--dempet); font-size: 14.5px; padding: 10px 0 2px; }
+
+.detalj .rad1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.tilbake { border: 0; background: none; padding: 4px 0; color: var(--dempet); font: 600 13.5px var(--overskrift); }
+.tilbake:hover { color: var(--blekk); }
+.detalj h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.detalj .hvor { color: var(--dempet); font-size: 15px; margin: 2px 0 12px; }
+.fakta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.fakta div { background: var(--bg); border-radius: 12px; padding: 9px 12px; }
+.fakta dt { color: var(--dempet); font-size: 13px; }
+.fakta dd { margin: 0; font: 600 17px var(--overskrift); color: var(--blekk); font-variant-numeric: tabular-nums; }
+.holdes { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bak-flate); color: var(--bak-tekst); border-radius: 12px; padding: 9px 12px; font-size: 14.5px; margin-bottom: 12px; }
+.detalj h3 { font: 600 11.5px var(--skrift); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet); margin: 14px 0 6px; }
+.spillere { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.spillere li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 15px; border-bottom: 1px solid var(--kant-svak); }
+.spillere li:last-child { border-bottom: 0; }
+.spillere small { color: var(--dempet); font-size: 13px; white-space: nowrap; }
+.spillere small.uten { color: var(--svak); }
+.maler { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.maler button { border: 1px solid var(--kant); background: var(--kort); border-radius: 999px; padding: 5px 12px; font: 500 13.5px var(--overskrift); color: var(--blekk); }
+.maler button[aria-pressed="true"] { background: var(--gronn); color: var(--gronn-tekst); border-color: var(--gronn); }
+.detalj textarea { width: 100%; min-height: 92px; resize: vertical; border: 1.5px solid #cfd5c9; border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.4; background: var(--kort); }
+.sendrad { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.sendrad small { color: var(--dempet); font-size: 13px; line-height: 1.3; }
+.merknad { color: var(--dempet); font-size: 13.5px; margin-top: 10px; }
+
+.logg { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.logg li { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--kant-svak); font-size: 14.5px; }
+.logg li:last-child { border-bottom: 0; padding-bottom: 0; }
+.logg .hode { display: flex; justify-content: space-between; gap: 10px; color: var(--blekk); font-weight: 600; }
+.logg .hode time { color: var(--dempet); font-weight: 400; font-variant-numeric: tabular-nums; }
+.logg .levert { color: #14814b; font-size: 13px; }
+
+/* ---------- Køprognosen ---------- */
+.prognose { margin-top: 16px; padding: 18px 20px 20px; }
+.prognose > header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.prognose > header h2 { font-size: 20px; font-weight: 600; }
+.prognose > header p { color: var(--dempet); font-size: 14.5px; }
+.prognoseinnhold { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 26px; align-items: start; }
+.topp { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: plass; }
+.topp li { border: 1px solid var(--kant); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; }
+.topp h3 { font-size: 16px; font-weight: 600; }
+.topp .minutter { font: 700 22px/1 var(--overskrift); color: var(--blekk); font-variant-numeric: tabular-nums; grid-row: span 2; align-self: center; text-align: right; }
+.topp .minutter small { display: block; font: 400 12.5px var(--skrift); color: var(--dempet); margin-top: 3px; }
+.topp .naar { color: var(--tekst); font-size: 14.5px; }
+.topp .grunn { grid-column: 1 / -1; color: var(--dempet); font-size: 14px; margin-top: 3px; }
+.topp button { grid-column: 1 / -1; justify-self: start; margin-top: 7px; }
+.runde { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 14.5px; color: var(--dempet); }
+.runde b { color: var(--blekk); font: 600 17px var(--overskrift); display: block; }
+
+.varme { position: relative; min-width: 0; }
+.varme h3 { font: 600 14.5px var(--overskrift); color: var(--blekk); margin-bottom: 8px; }
+.varme .rull { overflow-x: auto; position: relative; padding-bottom: 2px; }
+.varme table { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 620px; table-layout: fixed; }
+.varme thead th { font: 400 12.5px var(--skrift); color: var(--dempet); text-align: left; padding: 0 0 4px 1px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: visible; }
+.varme thead th:first-child { width: 96px; }
+.varme tbody th { font: 400 13px var(--skrift); color: var(--dempet); text-align: right; padding-right: 8px; white-space: nowrap; width: 86px; }
+.varme tbody th button { border: 0; background: none; padding: 0; color: inherit; font: inherit; }
+.varme tbody th button:hover { color: var(--blekk); text-decoration: underline; }
+.varme tbody th b { color: var(--blekk); font-weight: 600; }
+.varme td { height: 19px; border-radius: 4px; padding: 0; }
+.varme td:not(.tom) { box-shadow: inset 0 0 0 1px #56336b26; }  /* det lyseste trinnet skal også synes mot hvitt */
+.varme td.tom { background: transparent; }
+.varme .skala i { box-shadow: inset 0 0 0 1px #56336b26; }
+.varme td.v0 { background: var(--v0); } .varme td.v1 { background: var(--v1); } .varme td.v2 { background: var(--v2); }
+.varme td.v3 { background: var(--v3); } .varme td.v4 { background: var(--v4); } .varme td.v5 { background: var(--v5); }
+.varme td:not(.tom):hover { outline: 2px solid var(--blekk); outline-offset: 0; }
+.naalinje { position: absolute; top: 18px; bottom: 2px; width: 0; border-left: 2px solid var(--blekk); pointer-events: none; }
+.naalinje::before { content: "nå"; position: absolute; top: -19px; left: -11px; font: 600 12px var(--skrift); color: var(--blekk); background: var(--kort); padding: 0 3px; }
+.skala { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--dempet); font-size: 13px; margin-top: 10px; }
+.skala i { width: 26px; height: 12px; border-radius: 3px; display: inline-block; }
+.skala span { margin-right: 8px; }
+.kilde { color: var(--svak); font-size: 13px; margin-top: 12px; }
+.tips {
+  position: fixed; z-index: 50; pointer-events: none; background: #10201a; color: #f2f4ee; border-radius: 10px;
+  padding: 8px 11px; font-size: 13.5px; line-height: 1.35; box-shadow: 0 8px 24px rgba(0, 0, 0, .22); max-width: 240px;
+}
+.tips b { font: 600 14px var(--overskrift); display: block; }
+.tips[hidden] { display: none; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 60;
+  background: #10201a; color: #f2f4ee; border-radius: 999px; padding: 11px 20px; font: 500 15px var(--overskrift);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); transition: opacity .25s, transform .25s;
+}
+.toast[hidden] { display: block; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+
+@media (max-width: 1240px) {
+  .pace { grid-template-columns: minmax(0, 1fr); }
+  .sidefelt { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+  .prognoseinnhold { grid-template-columns: minmax(0, 1fr); }
+  .topp { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .meny { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--kant); }
+  .meny h2, .meny .bruker, .klubbkort, .meny .logo span { display: none; }
+  .meny .logo { padding: 0 8px 0 4px; }
+  .meny a { padding: 7px 10px; font-size: 14px; }
+  .meny a:not([aria-current="page"]):not(.viktig) { display: none; }
+  .hoved { padding: 22px 16px 40px; }
+  .tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter { grid-template-columns: minmax(0, 1fr); }
+  .kartflate { height: 62vh; }
+  .klokke { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
